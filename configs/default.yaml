@@ -1,0 +1,40 @@
+# Default configuration for Financial Chatbot
+
+# Model configuration
+model:
+  name: "ProsusAI/finbert"
+  max_length: 512
+  batch_size: 16
+  learning_rate: 2e-5
+  num_epochs: 3
+
+# Data configuration
+data:
+  data_dir: "data"
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  random_seed: 42
+
+# Feature extraction
+features:
+  max_features: 10000
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+
+# Evaluation
+evaluation:
+  cv_folds: 5
+  metrics: ["accuracy", "f1", "precision", "recall", "roc_auc"]
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# Demo
+demo:
+  max_chat_history: 50
+  enable_plots: true
+  save_results: true
